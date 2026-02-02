@@ -8,29 +8,39 @@ struct MonthView: View {
     private let helper = CalendarHelper()
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 0), count: 7)
 
+    // 月を識別するための一意なID
+    private var monthID: String {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyyMM"
+        return formatter.string(from: date)
+    }
+
     var body: some View {
-        VStack(alignment: .center, spacing: isCompact ? 2 : 4) {
+        VStack(alignment: .center, spacing: isCompact ? 2 : 3) {
             // 月タイトル
             Text(helper.monthTitle(for: date))
-                .font(.system(size: isCompact ? 10 : 12, weight: .semibold))
+                .font(.system(size: isCompact ? 12 : 13, weight: .semibold))
                 .foregroundColor(.primary)
+                .frame(height: isCompact ? 14 : 15)
+                .padding(.bottom, isCompact ? 6 : 4)
 
             // 曜日ヘッダー
             HStack(spacing: 0) {
                 ForEach(0..<7, id: \.self) { index in
                     Text(CalendarHelper.weekdaySymbols[index])
-                        .font(.system(size: isCompact ? 7 : 9, weight: .medium))
+                        .font(.system(size: isCompact ? 9 : 10, weight: .medium))
                         .foregroundColor(weekdayColor(for: index))
                         .frame(maxWidth: .infinity)
                 }
             }
 
-            // 日付グリッド
-            LazyVGrid(columns: columns, spacing: isCompact ? 1 : 2) {
+            // 日付グリッド（6週分の固定高さ）
+            LazyVGrid(columns: columns, spacing: isCompact ? 2 : 2) {
                 // 月初までの空白
-                ForEach(0..<helper.firstWeekdayOfMonth(for: date), id: \.self) { _ in
+                ForEach(0..<helper.firstWeekdayOfMonth(for: date), id: \.self) { index in
                     Text("")
-                        .frame(maxWidth: .infinity, minHeight: isCompact ? 12 : 16)
+                        .frame(maxWidth: .infinity, minHeight: isCompact ? 15 : 16)
+                        .id("\(monthID)-blank-\(index)")
                 }
 
                 // 日付
@@ -42,10 +52,18 @@ struct MonthView: View {
                         isSaturday: helper.isSaturday(day, in: date),
                         isCompact: isCompact
                     )
+                    .id("\(monthID)-day-\(day)")
+                }
+
+                // 6週（42マス）になるまで空白で埋める
+                ForEach(0..<(42 - helper.firstWeekdayOfMonth(for: date) - helper.numberOfDays(in: date)), id: \.self) { index in
+                    Text("")
+                        .frame(maxWidth: .infinity, minHeight: isCompact ? 15 : 16)
+                        .id("\(monthID)-trailing-\(index)")
                 }
             }
         }
-        .padding(isCompact ? 4 : 8)
+        .padding(isCompact ? 3 : 4)
     }
 
     private func weekdayColor(for index: Int) -> Color {
@@ -69,14 +87,14 @@ struct DayCell: View {
             if isToday {
                 Circle()
                     .fill(Color.red)
-                    .frame(width: isCompact ? 14 : 18, height: isCompact ? 14 : 18)
+                    .frame(width: isCompact ? 17 : 18, height: isCompact ? 17 : 18)
             }
 
             Text("\(day)")
-                .font(.system(size: isCompact ? 8 : 10, weight: isToday ? .bold : .regular))
+                .font(.system(size: isCompact ? 10 : 11, weight: isToday ? .bold : .regular))
                 .foregroundColor(textColor)
         }
-        .frame(maxWidth: .infinity, minHeight: isCompact ? 12 : 16)
+        .frame(maxWidth: .infinity, minHeight: isCompact ? 15 : 16)
     }
 
     private var textColor: Color {

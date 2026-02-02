@@ -38,8 +38,8 @@ struct CalendarWidget: Widget {
         StaticConfiguration(kind: kind, provider: CalendarProvider()) { entry in
             CalendarWidgetView(date: entry.date)
         }
-        .configurationDisplayName("3ヶ月カレンダー")
-        .description("前月・当月・翌月を一目で確認できます")
+        .configurationDisplayName("4ヶ月カレンダー")
+        .description("4ヶ月分のカレンダーを一目で確認できます")
         .supportedFamilies([.systemLarge, .systemExtraLarge])
     }
 }

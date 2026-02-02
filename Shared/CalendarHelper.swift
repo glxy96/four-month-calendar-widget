@@ -25,11 +25,11 @@ struct CalendarHelper {
         calendar.date(byAdding: .month, value: 1, to: date)!
     }
 
-    /// 月のタイトル（例: "2月 2025"）
+    /// 月のタイトル（例: "2026年2月"）
     func monthTitle(for date: Date) -> String {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "ja_JP")
-        formatter.dateFormat = "M月 yyyy"
+        formatter.dateFormat = "yyyy年M月"
         return formatter.string(from: date)
     }
 
