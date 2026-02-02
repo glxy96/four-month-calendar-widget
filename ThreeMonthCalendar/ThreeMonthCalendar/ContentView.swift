@@ -7,7 +7,7 @@ struct ContentView: View {
                 .font(.system(size: 64))
                 .foregroundColor(.accentColor)
 
-            Text("3ヶ月カレンダー")
+            Text("4ヶ月カレンダー")
                 .font(.largeTitle)
                 .fontWeight(.bold)
 
@@ -24,8 +24,8 @@ struct ContentView: View {
                 .padding(.vertical)
 
             VStack(alignment: .leading, spacing: 12) {
-                Label("Large: 横3列レイアウト", systemImage: "rectangle.split.3x1")
-                Label("Extra Large: 縦3行レイアウト", systemImage: "rectangle.split.1x2")
+                Label("Large: 2×2グリッド（コンパクト）", systemImage: "square.grid.2x2")
+                Label("Extra Large: 2×2グリッド（大きめ）", systemImage: "square.grid.2x2")
             }
             .font(.callout)
             .foregroundColor(.secondary)
